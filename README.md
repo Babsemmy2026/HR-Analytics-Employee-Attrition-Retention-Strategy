@@ -1,76 +1,87 @@
-# HR Analytics: Employee Attrition & Retention Analysis
-Portfolio project demonstrating SQL, Python, statistical testing, and dashboard development to analyze employee attrition and retention.
+# 📊 HR Analytics: Employee Attrition & Retention Analysis
 
 ## Overview
 
-Employee attrition is a critical challenge for organizations, leading to increased recruitment costs, productivity loss, and knowledge gaps. This project analyzes employee data to identify the key factors associated with attrition and provides data-driven recommendations to improve employee retention.
+Employee attrition is a significant challenge for organisations, contributing to recruitment costs, productivity losses and the loss of valuable organisational knowledge.
 
-Using **SQL**, **Python**, and **Looker Studio**, I cleaned, analyzed, statistically validated, and visualized HR data to uncover actionable workforce insights.
+This project explores employee attrition patterns using HR data to identify workforce characteristics and organisational factors associated with employee departures.
+
+Using **MySQL, Python, Looker Studio and Power BI**, I conducted exploratory data analysis, statistical testing and interactive dashboard development to investigate employee attrition, examine retention patterns and translate findings into actionable business recommendations.
+
+The project goes beyond overall attrition figures by investigating departmental differences, overtime patterns and job-role-specific attrition within the Sales department.
 
 ---
 
 ## Business Problem
 
-Organizations need to understand why employees leave in order to improve retention strategies and reduce turnover costs.
+Organisations need to understand where employee attrition is concentrated and which workforce factors are associated with employees leaving.
 
-This project answers the following business questions:
+This analysis addresses the following business questions:
 
-* Which departments experience the highest attrition?
-* Which job roles have the highest employee turnover?
-* Does overtime significantly affect attrition?
-* Does monthly income influence employee retention?
-* How does job satisfaction impact attrition?
-* Which age groups and tenure groups are most likely to leave?
-* Does marital status affect employee retention?
-* Which education levels experience the highest turnover?
+- Which departments experience the highest attrition?
+- Which job roles have the highest employee turnover?
+- Is overtime associated with higher employee attrition?
+- Does monthly income differ between employees who leave and those who stay?
+- How does job satisfaction relate to employee attrition?
+- Which age groups and tenure groups experience higher attrition?
+- How does marital status relate to employee retention?
+- Which education levels experience higher turnover?
+- Does the Sales department remain an attrition outlier after considering overtime?
+- Which Sales job roles experience the highest attrition, and how does overtime relate to those differences?
 
 ---
 
-## Objectives
+## Project Objectives
 
-* Clean and prepare HR data for analysis.
-* Explore employee attrition patterns using SQL.
-* Validate key findings using statistical testing in Python.
-* Build an interactive HR dashboard for decision-makers.
-* Generate actionable recommendations to improve retention.
+- Clean and prepare HR data for analysis.
+- Conduct exploratory data analysis using MySQL.
+- Investigate workforce attrition across departments, job roles and employee characteristics.
+- Examine the relationship between overtime and employee departures.
+- Apply statistical testing in Python to validate selected findings.
+- Develop interactive dashboards in Looker Studio and Power BI.
+- Translate analytical findings into practical workforce retention recommendations.
 
 ---
 
 ## Dataset
 
-**Source:** IBM HR Analytics Employee Attrition Dataset (Publicly Available)
+**Source:** IBM HR Analytics Employee Attrition & Performance Dataset (publicly available).
 
-The dataset contains:
+**Dataset size:**
+- 1,470 employee records.
+- Original dataset: 35 columns.
+- Variables selected and used: 15 columns.
 
-* 1,470 employee records
-* 35 HR-related variables but only used 15
+The analysis uses selected HR variables, including:
 
-Key variables include:
-
-* Age
-* Department
-* Job Role
-* Monthly Income
-* Attrition
-* Job Satisfaction
-* Work-Life Balance
-* Overtime
-* Performance Rating
-* Years at Company
-* Education
-* Marital Status
+- Age
+- Department
+- Job Role
+- Monthly Income
+- Attrition
+- Job Satisfaction
+- Environment Satisfaction
+- Work-Life Balance
+- Overtime
+- Performance Rating
+- Years at Company
+- Education
+- Marital Status
 
 ---
 
 ## Tech Stack
 
-* **SQL (MySQL Workbench)** – Data cleaning and exploratory analysis
-* **Google Sheet** - Dataset
-* **Python** – Statistical testing and data analysis
-* **Pandas** – Data manipulation
-* **SciPy** – Chi-Square Test and Independent T-Test
-* **Looker Studio** – Interactive dashboard development
-* **Git & GitHub** – Version control and project documentation
+| Technology | Purpose |
+|---|---|
+| MySQL Workbench | Data preparation, SQL querying and exploratory analysis |
+| Python | Statistical analysis and hypothesis testing |
+| Pandas | Data manipulation and analysis |
+| SciPy | Chi-square test and independent two-sample t-test |
+| Looker Studio | Interactive dashboard development |
+| Power BI Desktop | Workforce analytics and interactive dashboard development |
+| DAX | Calculated columns and analytical measures |
+| Git & GitHub | Version control and project documentation |
 
 ---
 
@@ -78,129 +89,299 @@ Key variables include:
 
 ### 1. Data Preparation
 
-* Imported CSV data into SQL
-* Standardized column names
-* Verified data types
-* Checked missing values
-* Validated categorical variables
-* Prepared data for analysis
-
----
+- Imported the CSV dataset into MySQL.
+- Standardised column names.
+- Verified data types.
+- Checked missing values.
+- Validated categorical variables.
+- Prepared the dataset for analysis.
 
 ### 2. Exploratory Data Analysis (SQL)
 
-SQL queries were used to analyze:
+SQL queries were used to investigate:
 
-* Attrition by department
-* Attrition by job role
-* Attrition by age group
-* Attrition by tenure
-* Attrition by education level
-* Attrition by marital status
-* Monthly income distribution
-* Job satisfaction
-* Work-life balance
+- Attrition by department.
+- Attrition by job role.
+- Attrition by age group.
+- Attrition by tenure.
+- Attrition by education level.
+- Attrition by marital status.
+- Monthly income distribution.
+- Job satisfaction.
+- Work-life balance.
+- Overtime and employee attrition.
 
----
+### 3. Advanced SQL Analysis: Department, Overtime and Attrition
 
-### 3. Statistical Analysis (Python)
+Following the initial exploratory analysis, I conducted a deeper investigation to understand whether overtime explained the higher attrition observed in the Sales department.
 
-To validate observed patterns, two statistical tests were performed.
+The analysis involved three stages:
 
-### Chi-Square Test
+**Department vs Overtime vs Attrition**
 
-**Question:**
-Does overtime significantly affect employee attrition?
+Compared employee counts, employee departures and attrition rates across HR, Research & Development and Sales, separating employees who work overtime from those who do not.
 
-**Result**
+**Overtime Standardisation**
 
-* p-value = 8.16 × 10⁻²¹
-* Decision: Reject H₀
-* Conclusion: Significant relationship between overtime and attrition.
+Applied the overall workforce overtime distribution to each department to examine whether differences in overtime composition explained the departmental attrition gap.
 
----
+**Sales Job Role vs Overtime vs Attrition**
 
-### Independent Two-Sample T-Test
+Investigated attrition among Sales Representatives, Sales Executives and Managers, comparing overtime and non-overtime employees within each role.
 
-**Question:**
-Does monthly income differ between employees who stayed and those who left?
+This analysis provided a more detailed understanding of where attrition was concentrated within the Sales department.
 
-**Result**
+### 4. Statistical Analysis (Python)
 
-* p-value < 0.05
-* Decision: Reject H₀
-* Conclusion: Employees who left had significantly lower monthly income.
+Statistical tests were conducted to assess selected relationships identified during exploratory analysis.
 
----
+#### Chi-Square Test
 
-## Dashboard
+**Business question:** Is there a statistically significant relationship between overtime and employee attrition?
 
-An interactive dashboard was built in Looker Studio to present business insights.
+**Result:**
+- p-value = 8.16 × 10⁻²¹
+- Decision: Reject the null hypothesis.
+- Conclusion: There is a statistically significant association between overtime and employee attrition.
 
-### Executive Overview
+#### Independent Two-Sample T-Test
 
-Displays:
+**Business question:** Does monthly income differ between employees who stayed and those who left?
 
-* Attrition Rate
-* Average Monthly Income
-* Average Years at Company
-* Employee Count
+**Result:**
+- p-value < 0.05
+- Decision: Reject the null hypothesis.
+- Conclusion: Employees who left had significantly lower monthly income than employees who stayed.
 
 ---
 
-### HR Attrition Dashboard
+## Dashboard Development
 
-Analyzes:
+Two dashboard solutions were developed to communicate the analytical findings.
 
-* Department vs Attrition
-* Overtime vs Attrition
-* Avg Monthly income vs Attrition
-* Tenure vs Attrition
+### 1. Looker Studio Dashboard
 
----
+The original interactive dashboard provides an overview of workforce attrition and employee retention patterns.
 
-### Analytical Dashboard
+**Dashboard pages:**
 
-Explores attrition by:
+**Executive Overview**
+- Attrition Rate
+- Average Monthly Income
+- Average Years at Company
+- Employee Count
 
-* Job role
-* Job Satisfaction
-* Age group
-* Marital status
+**Attrition Drivers**
+- Department vs Attrition
+- Job Role vs Attrition
+- Work-Life Balance vs Attrition
+- Job Satisfaction vs Attrition
 
----
+**Workforce Segmentation**
+- Age Group
+- Tenure Group
+- Marital Status
+- Education Level
 
-### Statistical Validation
+**Statistical Validation**
+- Chi-Square Test
+- Independent T-Test
+- Statistical conclusions
+- Key analytical insights
 
-Summarizes:
+### 2. Power BI Dashboard
 
-* Chi-Square Test
-* Independent T-Test
-* Statistical conclusions
-* Key analytical insights
+A separate three-page Power BI dashboard was developed to provide a more detailed and interactive workforce analysis.
+
+#### Page 1: Workforce Overview
+
+Provides an executive-level summary of the organisation's workforce.
+
+**Key Performance Indicators:**
+- Total Employees
+- Employees Lost
+- Attrition Rate
+- Average Monthly Income
+- Average Tenure
+
+**Visualisations:**
+- Attrition Rate by Department
+- Overtime vs Attrition Rate
+- Average Monthly Income by Attrition
+- Employee Distribution by Department
+
+#### Page 2: Workforce Attrition Drivers
+
+Explores employee characteristics associated with attrition.
+
+**Visualisations:**
+- Attrition Rate by Job Role
+- Job Satisfaction vs Attrition
+- Age Group vs Attrition
+- Attrition Rate by Tenure
+- Attrition Rate by Marital Status
+
+#### Page 3: Department & Overtime Analysis
+
+Provides a deeper investigation of departmental and job-role-specific attrition patterns.
+
+**Visualisations:**
+
+**Departmental Attrition by Overtime**
+- Compares attrition rates between employees working overtime and those not working overtime across departments.
+
+**Sales Attrition by Job Role and Overtime**
+- Compares attrition among Sales Representatives, Sales Executives and Managers.
+- Examines overtime-related differences within each job role.
+
+**Dashboard Interactivity:**
+- Department slicers.
+- Job Role slicers.
+- Tenure Group slicers.
+- Overtime slicers.
+- Synchronized slicers across dashboard pages.
+- Page navigation.
 
 ---
 
 ## Key Findings
 
-* Employees working overtime were significantly more likely to leave.
-* Lower monthly income was associated with higher attrition.
-* Sales experienced the highest employee turnover.
-* Sales Executive roles recorded the highest attrition.
-* Employees with fewer years at the company were more likely to resign.
-* Single employees experienced higher attrition than married employees.
-* Job satisfaction and work-life balance showed noticeable relationships with employee retention.
+### Overall Workforce
+
+- Total employees: 1,470.
+- Employees who left: 237.
+- Employees retained: 1,233.
+- Overall attrition rate: 16.12%.
+
+### Departmental Attrition
+
+| Department | Attrition Rate |
+|---|---:|
+| Sales | 20.63% |
+| HR | 19.05% |
+| Research & Development | 13.84% |
+
+Sales recorded the highest departmental attrition.
+
+### Overtime and Attrition
+
+| Overtime Status | Attrition Rate |
+|---|---:|
+| Yes | 30.53% |
+| No | 10.44% |
+
+Employees working overtime recorded substantially higher attrition than employees not working overtime.
+
+### Department vs Overtime
+
+| Department | No Overtime | Overtime |
+|---|---:|---:|
+| Sales | 13.84% | 37.50% |
+| HR | 15.22% | 29.41% |
+| R&D | 8.55% | 27.31% |
+
+Sales recorded the highest attrition in both overtime categories.
+
+After applying the same overall overtime distribution to each department, Sales remained highest, with a standardised attrition rate of approximately 20.53%.
+
+This suggests that differences in overtime participation alone do not explain the higher attrition in Sales.
+
+### Sales Job-Role Analysis
+
+| Job Role | No Overtime | Overtime |
+|---|---:|---:|
+| Sales Representative | 28.81% | 66.67% |
+| Sales Executive | 11.21% | 32.98% |
+| Manager | 3.70% | 10.00% |
+
+Sales Representatives recorded the highest attrition, particularly among employees working overtime.
+
+The 66.67% attrition rate among overtime-working Sales Representatives represents 16 departures from a group of 24 employees and should therefore be interpreted with consideration of the subgroup size.
+
+### Other Employee Characteristics
+
+The exploratory analysis also identified relationships between attrition and:
+
+- Monthly income.
+- Age group.
+- Years at company.
+- Job satisfaction.
+- Work-life balance.
+- Marital status.
+- Education level.
 
 ---
 
 ## Business Recommendations
 
-Based on the findings:
+Based on the analytical findings, the following recommendations are proposed:
 
-* Reduce excessive overtime through workload balancing.
-* Review compensation for high-turnover employee groups.
-* Strengthen onboarding and mentoring for new employees.
-* Focus retention initiatives on high-risk departments and job roles.
+### 1. Review Overtime and Workload Distribution
+
+Investigate overtime allocation, staffing levels and workload distribution, particularly in departments with higher overtime-related attrition.
+
+### 2. Prioritise Sales Representative Retention
+
+Conduct a focused review of Sales Representative working conditions, performance expectations, compensation, management support and career development opportunities.
+
+### 3. Investigate Additional Sales Attrition Drivers
+
+Since Sales retains the highest attrition rate after overtime standardisation, management should investigate other potential contributors, including compensation competitiveness, job satisfaction and working conditions.
+
+### 4. Strengthen Employee Engagement
+
+Introduce regular engagement surveys, stay interviews and employee feedback initiatives to identify potential retention concerns.
+
+### 5. Improve Workforce Monitoring
+
+Establish regular workforce reporting to monitor employee departures, overtime participation, departmental attrition and retention performance over time.
+
+---
+
+## Limitations
+
+- The dataset represents a historical workforce snapshot.
+- It does not contain sufficient date information for time-based attrition analysis.
+- The currency of MonthlyIncome is not specified.
+- Statistical testing was conducted on selected relationships, not every observed pattern.
+- The departmental overtime standardisation is a descriptive adjustment, not a causal model.
+- Some employee subgroups have relatively small populations.
+- The analysis identifies associations and does not establish causation.
+
+---
+
+## Future Improvements
+
+- Extend statistical analysis using logistic regression and additional hypothesis testing.
+- Investigate employee exit reasons and additional workforce characteristics.
+- Develop an employee attrition prediction model.
+- Build an employee attrition risk score.
+- Connect Power BI to a live SQL database.
+- Introduce time-based workforce monitoring and attrition trend analysis.
+- Evaluate the effectiveness of employee retention initiatives.
+
+---
+
+## Skills Demonstrated
+
+- Data Cleaning and Preparation
+- MySQL
+- SQL Querying
+- Exploratory Data Analysis
+- Advanced SQL Analysis
+- Python
+- Pandas
+- SciPy
+- Statistical Testing
+- Power BI
+- DAX
+- Looker Studio
+- Dashboard Design
+- Data Visualisation
+- Business Intelligence
+- Business Storytelling
+- HR Analytics
+- Git and GitHub
 
 ---
 
@@ -215,13 +396,21 @@ HR-Attrition-Analysis/
 ├── sql/
 │   ├── data_cleaning.sql
 │   ├── exploratory_analysis.sql
-│
+|   └── department_overtime_analysis.sql
+│   
 ├── python/
-│   ├── statistical_analysis.py
+│   └── statistical_analysis.py
 │
-├── dashboard/
-│   ├── HR_Analytics_Dashboard.pdf
-│   ├── dashboard_screenshots/
+├── looker_studio/
+│   └── dashboard_screenshots/
+│
+├── power_bi/
+│   ├── Attrition_Dashboard.pbix
+│   ├── POWER_BI_DOCUMENTATION.md
+│   └── dashboard_screenshots/
+│       ├── Workforce_Overview.png
+│       ├── Attrition_Drivers.png
+│       └── Department_Overtime_Analysis.png
 │
 ├── presentation/
 │   └── HR_Analytics_Presentation.pdf
@@ -231,35 +420,12 @@ HR-Attrition-Analysis/
 
 ---
 
-## Skills Demonstrated
-
-* Data Cleaning
-* SQL Querying
-* Exploratory Data Analysis (EDA)
-* Statistical Analysis
-* Hypothesis Testing
-* Data Visualization
-* Dashboard Design
-* Business Storytelling
-* HR Analytics
-* GitHub Documentation
-
----
-
-## Future Improvements
-
-* Build a machine learning model to predict employee attrition.
-* Develop an employee attrition risk score.
-* Connect the dashboard to a live SQL database.
-* Add trend analysis and forecasting.
-* Enhance dashboard interactivity with additional filters and drill-down capabilities.
-
----
-
 ## Author
 
-**Barbara**
+**Barbara Dixon**
 
-Data Analyst with a passion for transforming data into actionable business insights using SQL, Python, and data visualization tools.
+Data Analyst interested in transforming data into actionable business insights through SQL, Python, Power BI and data visualisation.
+
+I focus on connecting analytical findings to business questions and developing solutions that support informed decision-making.
 
 If you found this project interesting or have feedback, feel free to connect or reach out.
