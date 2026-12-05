@@ -1,261 +1,237 @@
-# Workforce Analytics: Employee Attrition & Retention Analysis
-## Power BI Dashboard Documentation
+# Employee Attrition Analysis – Power BI Dashboard
 
-### 1. Project Overview
+## 1. Project Overview
 
-This project analyses employee attrition and workforce retention using Power BI.
+Employee attrition is a significant workforce management challenge. High employee turnover can increase recruitment costs, disrupt operations and affect organisational performance.
 
-The objective is to help HR professionals and management understand employee turnover patterns, identify workforce segments with elevated attrition rates, and make evidence-based retention decisions.
+This project analyses employee attrition using the IBM HR Analytics Employee Attrition dataset. SQL was used to investigate workforce patterns and identify factors associated with employee departures. Power BI was used to develop an interactive dashboard that communicates the findings.
 
-The Power BI dashboard provides an interactive two-page reporting solution covering overall workforce performance and the factors associated with employee attrition.
+The analysis focuses on workforce composition, employee attrition, overtime, departmental differences and job-role patterns.
 
-### 2. Business Problem
+## 2. Business Problem
 
-Employee turnover can create significant challenges for organisations, including recruitment costs, loss of organisational knowledge, reduced productivity and increased pressure on remaining employees.
+Organisations need to understand not only how many employees leave but also where attrition is concentrated and which workforce characteristics are associated with employee departures.
 
-Management needs to understand:
+The key business questions were:
 
-- What proportion of employees leave the organisation?
+- What proportion of employees have left the organisation?
 - Which departments experience the highest attrition?
-- Which job roles have the highest turnover?
 - Is overtime associated with higher employee attrition?
-- How does attrition differ across age groups?
-- At what stage of employment are employees most likely to leave?
-- Does job satisfaction vary alongside employee attrition?
+- Which job roles have the highest attrition?
+- How do age, tenure, job satisfaction and marital status relate to attrition?
+- Does the Sales department remain an attrition outlier after considering overtime?
 
-This analysis addresses these questions through interactive Power BI visualisations.
+## 3. Project Objectives
 
-### 3. Project Objectives
+- Measure overall employee attrition.
+- Identify departments and job roles with higher attrition rates.
+- Examine the relationship between overtime and employee departures.
+- Investigate employee characteristics associated with attrition.
+- Develop an interactive Power BI dashboard.
+- Present findings that can support workforce management decisions.
 
-1. Measure overall employee attrition.
-2. Identify departments and job roles with higher attrition rates.
-3. Examine the relationship between overtime and employee turnover.
-4. Analyse attrition across age groups and tenure categories.
-5. Explore differences in attrition across job satisfaction and marital status.
-6. Present findings through an interactive management dashboard.
-7. Provide actionable recommendations to support employee retention.
+## 4. Dataset
 
-### 4. Tools and Technologies
+**Dataset:** IBM HR Analytics Employee Attrition & Performance
 
-| Tool | Purpose |
-|---|---|
-| Power BI Desktop | Data modelling and dashboard development |
-| DAX | Measures, calculated columns and analytical calculations |
-| Power Query | Data preparation and transformation |
-| Microsoft Excel/CSV | Source data management |
+**Records:** 1,470 employees.
 
-### 5. Dataset Overview
-
-The analysis uses the IBM HR Analytics Employee Attrition dataset.
-
-The dataset contains employee-level information covering workforce demographics, employment characteristics, compensation, job satisfaction and attrition status.
-
-Key analytical fields include:
-
+**Key fields used:**
 - EmployeeNumber
+- Age
+- Attrition
 - Department
 - JobRole
-- Age
-- YearsAtCompany
+- Gender
+- MaritalStatus
 - MonthlyIncome
 - OverTime
 - JobSatisfaction
-- MaritalStatus
-- Attrition
+- EnvironmentSatisfaction
+- PerformanceRating
+- WorkLifeBalance
+- YearsAtCompany
 
-The dataset contains 1,470 employee records.
+## 5. Tools and Technologies
 
-### 6. Data Preparation and Modelling
-
-The dataset was prepared for analysis in Power BI.
-
-Key preparation activities included:
-
-- Reviewing column names and data types.
-- Checking employee records and categorical values.
-- Ensuring employee identifiers were suitable for distinct counting.
-- Creating calculated columns for age and tenure segmentation.
-- Preparing fields for interactive filtering and visual analysis.
-
-#### Calculated Columns
-
-**AgeGroup**
-
-Employees were classified into four age categories:
-
-| Category | Age Range |
+| Tool | Purpose |
 |---|---|
-| Under 30 | Below 30 |
-| 30–39 | 30 to 39 |
-| 40–49 | 40 to 49 |
-| 50+ | 50 and above |
+| MySQL | Data analysis and business queries |
+| Power BI Desktop | Dashboard development and visualisation |
+| DAX | Calculated columns and analytical measures |
+| Power Query | Data preparation where required |
 
-**TenureGroup**
+## 6. Analytical Approach
 
-Employees were grouped according to years spent with the organisation:
+### Overall Workforce Analysis
 
-| Category | Years at Company |
-|---|---|
-| 0–2 years | 0–2 |
-| 3–5 years | 3–5 |
-| 6–10 years | 6–10 |
-| 11+ years | More than 10 |
-
-Additional numerical sorting columns were created to ensure that age and tenure categories appeared in chronological order in Power BI visuals.
-
-### 7. DAX Measures and Calculations
-
-The dashboard uses DAX measures to calculate workforce KPIs and attrition metrics.
-
-Key calculations include:
+Calculated key workforce indicators:
 
 - Total Employees
 - Employees Lost
 - Employees Retained
-- Attrition Rate %
+- Attrition Rate
 - Average Monthly Income
 - Average Tenure
 
-Attrition Rate is calculated as:
+### Department and Overtime Analysis
 
-**Attrition Rate = Employees Lost / Total Employees × 100**
+Investigated attrition rates across HR, Research & Development and Sales, separating employees who work overtime from those who do not.
 
-Distinct employee counts are used to avoid counting the same employee more than once.
+The analysis also standardised departmental attrition rates using the overall workforce overtime distribution to examine whether differences in overtime composition explained the departmental attrition gap.
 
-Additional calculations support comparisons across employee groups, including attrition rates by age group, department, job role and tenure.
+### Sales Job-Role Analysis
 
-### 8. Dashboard Design and Visualisations
+Further investigated the Sales department by comparing attrition across:
 
-The Power BI report consists of two interactive pages.
+- Sales Representatives
+- Sales Executives
+- Managers
 
-#### Page 1: Workforce Analytics
+Each job role was examined separately for employees working overtime and those not working overtime.
 
-This page provides an executive overview of workforce performance.
+### Employee Characteristics
 
-**KPI Cards**
+Additional analysis examined attrition across:
 
-| KPI | Result |
+- Age groups
+- Tenure groups
+- Job satisfaction levels
+- Marital status
+
+## 7. Power BI Dashboard Structure
+
+The dashboard contains three pages.
+
+### Page 1: Workforce Overview
+
+Provides an overview of workforce composition and overall attrition.
+
+Key indicators:
+- Total Employees
+- Employees Lost
+- Attrition Rate
+- Average Monthly Income
+- Average Tenure
+
+Visualisations include:
+- Attrition Rate by Department
+- Overtime vs Attrition Rate
+- Average Monthly Income by Attrition
+- Employee Distribution by Department
+
+### Page 2: Workforce Attrition Drivers
+
+Explores employee characteristics associated with attrition.
+
+Visualisations include:
+- Attrition Rate by Job Role
+- Job Satisfaction vs Attrition
+- Age Group vs Attrition
+- Attrition Rate by Tenure
+- Attrition Rate by Marital Status
+
+### Page 3: Department & Overtime Analysis
+
+Provides a deeper investigation of departmental and job-role differences.
+
+Visualisations include:
+
+**Departmental Attrition: Overtime vs Non-Overtime**
+
+Compares attrition rates between employees working overtime and those not working overtime across departments.
+
+**Sales Attrition by Job Role and Overtime**
+
+Examines how attrition differs between Sales Representatives, Sales Executives and Managers, considering overtime status.
+
+## 8. Key Findings
+
+### Overall Workforce
+
+- Total employees: 1,470.
+- Employees who left: 237.
+- Employees retained: 1,233.
+- Overall attrition rate: 16.12%.
+
+### Departmental Attrition
+
+- Sales recorded the highest departmental attrition at 20.63%.
+- HR followed at 19.05%.
+- Research & Development recorded 13.84%.
+
+### Overtime and Attrition
+
+Employees working overtime had a higher attrition rate than employees not working overtime.
+
+| Overtime Status | Attrition Rate |
 |---|---:|
-| Total Employees | 1,470 |
-| Employees Lost | 237 |
-| Attrition Rate | 16.12% |
-| Average Monthly Income | 6,503 |
-| Average Tenure | 7.01 years |
+| Yes | 30.53% |
+| No | 10.44% |
 
-**Visualisations**
+### Department and Overtime
 
-1. Attrition Rate by Department.
-2. Overtime vs Attrition Rate.
-3. Average Monthly Income by Attrition.
-4. Employee Distribution by Department.
+Sales recorded the highest attrition in both overtime categories:
 
-#### Page 2: Workforce Attrition Drivers
+| Department | No Overtime | Overtime |
+|---|---:|---:|
+| Sales | 13.84% | 37.50% |
+| HR | 15.22% | 29.41% |
+| R&D | 8.55% | 27.31% |
 
-This page investigates employee segments associated with workforce turnover.
+After standardising departments using the same overall overtime distribution, Sales remained highest at approximately 20.53%.
 
-**Visualisations**
+This suggests that differences in overtime participation alone do not explain the higher attrition in Sales.
 
-1. Attrition Rate by Job Role (Top 5).
-2. Job Satisfaction vs Attrition.
-3. Age Group vs Attrition.
-4. Attrition Rate by Tenure.
-5. Attrition Rate by Marital Status.
+### Sales Job-Role Analysis
 
-The Age Group visual uses a clustered column chart to compare employees who stayed with those who left.
+Sales Representatives recorded the highest attrition:
 
-### 9. Interactive Dashboard Features
+| Job Role | No Overtime | Overtime |
+|---|---:|---:|
+| Sales Representative | 28.81% | 66.67% |
+| Sales Executive | 11.21% | 32.98% |
+| Manager | 3.70% | 10.00% |
 
-The report includes four synchronised slicers:
+The findings indicate particularly high attrition among Sales Representatives working overtime. However, this subgroup contains only 24 employees, so the percentage should be interpreted cautiously.
 
-- Department
-- Job Role
-- Tenure Group
-- OverTime
+## 9. Business Recommendations
 
-Selections are synchronised across both dashboard pages to maintain consistent filtering.
+Based on the descriptive findings:
 
-Page navigation buttons allow users to move between Workforce Analytics and Workforce Attrition Drivers.
+1. **Review overtime practices:** Investigate overtime allocation, workload distribution and employee support across departments.
 
-Tooltips provide additional analytical context when users interact with selected visuals.
+2. **Prioritise Sales Representatives:** Examine workload, management support, compensation and working conditions within this role.
 
-### 10. Key Findings
+3. **Investigate Sales department attrition:** Since Sales remains highest after standardising overtime distribution, investigate other potential contributors to employee departures.
 
-The analysis revealed several important patterns.
+4. **Monitor employee satisfaction:** Use satisfaction indicators to identify areas where employee experience may require improvement.
 
-**1. Overall Attrition**
+5. **Strengthen retention monitoring:** Establish regular workforce reporting to monitor attrition patterns and evaluate retention initiatives over time.
 
-237 employees left the organisation, representing an overall attrition rate of 16.12%.
+These recommendations identify areas for further investigation; the analysis does not establish that the observed factors cause employees to leave.
 
-**2. Departmental Attrition**
+## 10. Limitations
 
-Sales recorded the highest departmental attrition rate at 20.63%, followed by Human Resources at 19.05%.
+- The dataset represents a historical employee snapshot.
+- It does not contain sufficient date information to analyse attrition trends over time.
+- The currency of MonthlyIncome is not specified in the dataset.
+- The analysis identifies associations rather than causal relationships.
+- Some subgroups have relatively small employee populations.
+- Statistical significance testing and multivariable modelling have not been included in this stage of the project.
 
-Research & Development recorded the lowest rate at 13.84%.
+## 11. Conclusion
 
-**3. Job Role Attrition**
+This project demonstrates how SQL and Power BI can be combined to investigate workforce attrition and communicate findings through interactive dashboards.
 
-Sales Representatives recorded the highest job-role attrition rate at 39.76%.
+The analysis identified overtime as an important area for further investigation and highlighted the Sales department, particularly Sales Representatives, as areas requiring closer attention.
 
-**4. Overtime and Attrition**
-
-Employees working overtime had an attrition rate of 30.53%, compared with 10.44% among employees not working overtime.
-
-**5. Age Group Analysis**
-
-Employees under 30 recorded the highest attrition rate at 27.91%.
-
-**6. Tenure Analysis**
-
-Employees with 0–2 years of service recorded the highest attrition rate at 29.82%.
-
-**7. Job Satisfaction**
-
-Employees with job satisfaction level 1 recorded the highest attrition rate at 22.84%, while level 4 recorded the lowest at 11.33%.
-
-**8. Marital Status**
-
-Single employees recorded the highest attrition rate at 25.53%, followed by married employees at 12.48% and divorced employees at 10.09%.
-
-### 11. Business Recommendations
-
-Based on the findings, the following actions are recommended:
-
-**1. Strengthen Early Employee Retention**
-
-Review onboarding programmes, employee engagement and career development opportunities, particularly for employees within their first two years.
-
-**2. Investigate Overtime and Workload**
-
-Review overtime practices, workload distribution and staffing levels to understand the factors associated with higher attrition among employees working overtime.
-
-**3. Review Sales Retention Strategies**
-
-Investigate compensation structures, performance targets, management practices and career progression opportunities within sales roles.
-
-**4. Improve Employee Satisfaction**
-
-Investigate the workplace experiences of employees reporting lower job satisfaction and identify opportunities to improve engagement.
-
-### 12. Limitations
-
-This analysis identifies patterns and associations within the available employee dataset.
-
-It does not establish that overtime, age, marital status, job satisfaction or tenure directly causes employee attrition.
-
-Further investigation, including employee surveys, exit interviews and longitudinal workforce analysis, would be necessary to establish underlying causes.
-
-### 13. Conclusion
-
-The Power BI dashboard transforms employee-level HR data into an interactive workforce analytics solution.
-
-By combining workforce KPIs, demographic segmentation, job-role comparisons and attrition analysis, the report provides management with a clearer understanding of employee turnover patterns.
-
-The project demonstrates the application of Power BI, DAX, data modelling, visual analytics and business intelligence to a practical HR analytics problem.
+By moving beyond overall attrition figures to examine departmental and job-role differences, the project demonstrates the importance of translating workforce data into actionable business questions.
 
 ---
 
-**Project Category:** Human Resources Analytics | Workforce Analytics
+**Project Type:** HR Analytics / Workforce Analytics
 
-**Primary Tool:** Microsoft Power BI Desktop
+**Tools:** MySQL, Power BI Desktop, DAX
 
-**Focus Areas:** Employee Attrition, Retention Analysis, Workforce Segmentation and Business Intelligence.
+**Dataset:** IBM HR Analytics Employee Attrition & Performance
