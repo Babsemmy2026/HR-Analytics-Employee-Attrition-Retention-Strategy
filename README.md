@@ -149,7 +149,7 @@ Statistical tests were conducted to assess selected relationships identified dur
 **Business question:** Does monthly income differ between employees who stayed and those who left?
 
 **Result:**
-- p-value < 0.05
+- p-value < 0.02
 - Decision: Reject the null hypothesis.
 - Conclusion: Employees who left had significantly lower monthly income than employees who stayed.
 
