@@ -140,6 +140,7 @@ Statistical tests were conducted to assess selected relationships identified dur
 **Business question:** Is there a statistically significant relationship between overtime and employee attrition?
 
 **Result:**
+- Alpha = 0.05
 - p-value = 8.16 × 10⁻²¹
 - Decision: Reject the null hypothesis.
 - Conclusion: There is a statistically significant association between overtime and employee attrition.
@@ -149,7 +150,8 @@ Statistical tests were conducted to assess selected relationships identified dur
 **Business question:** Does monthly income differ between employees who stayed and those who left?
 
 **Result:**
-- p-value < 0.02
+- Alpha = 0.02
+- p-value = 4.43 × 10⁻¹³ 
 - Decision: Reject the null hypothesis.
 - Conclusion: Employees who left had significantly lower monthly income than employees who stayed.
 
