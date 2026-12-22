@@ -26,6 +26,9 @@ This analysis addresses the following business questions:
 - Which age groups and tenure groups experience higher attrition?
 - How does marital status relate to employee retention?
 - Which education levels experience higher turnover?
+
+After the initial exploration, attrition in sales department was noticed. A deeper dive into the sales department was explored
+
 - Does the Sales department remain an attrition outlier after considering overtime?
 - Which Sales job roles experience the highest attrition, and how does overtime relate to those differences?
 
@@ -172,6 +175,7 @@ The original interactive dashboard provides an overview of workforce attrition a
 - Average Monthly Income
 - Average Years at Company
 - Employee Count
+- Employees lost
 
 **Attrition Drivers**
 - Department vs Attrition
@@ -184,12 +188,6 @@ The original interactive dashboard provides an overview of workforce attrition a
 - Tenure Group
 - Marital Status
 - Education Level
-
-**Statistical Validation**
-- Chi-Square Test
-- Independent T-Test
-- Statistical conclusions
-- Key analytical insights
 
 ### 2. Power BI Dashboard
 
